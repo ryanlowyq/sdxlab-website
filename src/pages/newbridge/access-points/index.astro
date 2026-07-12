@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/ui/Section.astro';
+import Container from '../../../components/ui/Container.astro';
+import Button from '../../../components/ui/Button.astro';
+import Badge from '../../../components/ui/Badge.astro';
+import Icon from '../../../components/Icon.astro';
+import SectionHeading from '../../../components/ui/SectionHeading.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import ComparisonTable from '../../../components/ui/ComparisonTable.astro';
+import ComplianceNote from '../../../components/ui/ComplianceNote.astro';
+import CTASection from '../../../components/CTASection.astro';
+import { accessPoints, injectors } from '../../../data/site';
+
+const groups = [
+  { key: 'ceiling', title: 'Indoor ceiling', aps: accessPoints.filter((a) => a.family === 'ceiling') },
+  { key: 'wall-plate', title: 'Wall-plate', aps: accessPoints.filter((a) => a.family === 'wall-plate') },
+  { key: 'outdoor', title: 'Outdoor', aps: accessPoints.filter((a) => a.family === 'outdoor') },
+];
+---
+
+<BaseLayout title="Wi-Fi Access Points" description="Newbridge Wi-Fi 7 and Wi-Fi 6 access points — ceiling, wall-plate and outdoor. Compare all six models.">
+  <Section tone="void">
+    <div class="mx-auto max-w-3xl text-center">
+      <Badge tone="brand">Newbridge · Access Points</Badge>
+      <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Wi-Fi 7 and Wi-Fi 6 for every space.</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        Six access points on a common management platform — indoor ceilings, an in-room hospitality wall-plate,
+        and hardened outdoor units.
+      </p>
+    </div>
+
+    {groups.map((g) => (
+      <div class="mt-14">
+        <div class="mb-6 flex items-center gap-3">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-brand-300">{g.title}</h2>
+          <span class="h-px flex-1 bg-line"></span>
+        </div>
+        <div class="grid gap-6 md:grid-cols-3">
+          {g.aps.map((ap) => <ProductCard ap={ap} />)}
+        </div>
+      </div>
+    ))}
+    <p class="mt-6"><ComplianceNote variant="phy" /></p>
+  </Section>
+
+  <!-- Comparison -->
+  <Section tone="ink">
+    <SectionHeading eyebrow="Compare" title="The whole line, side by side." align="left" />
+    <div class="mt-10"><ComparisonTable /></div>
+    <div class="mt-4 space-y-2">
+      <ComplianceNote variant="phy" />
+      <ComplianceNote variant="indoor6" />
+    </div>
+  </Section>
+
+  <!-- Accessories + managed-by -->
+  <Section tone="void">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Power accessories</h2>
+        <p class="mt-2 text-muted">PoE injectors for single-AP deployments where a PoE switch is not present.</p>
+        <div class="mt-6 space-y-3">
+          {injectors.map((inj) => (
+            <div class="flex items-start gap-3 rounded-xl border border-line bg-panel p-4">
+              <Icon name="plug" class="mt-0.5 size-5 shrink-0 text-brand-300" />
+              <div>
+                <p class="font-mono text-sm font-bold text-white">{inj.model}</p>
+                <p class="mt-0.5 text-sm text-muted">{inj.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="rounded-2xl border border-line bg-panel p-8">
+        <Icon name="layers" class="size-8 text-brand-300" />
+        <h2 class="mt-4 text-2xl font-bold text-white">Managed as one</h2>
+        <p class="mt-2 text-muted">Every access point runs standalone, or under Newbridge Controller and CMC — cloud or on-premise — with zero-touch provisioning and rolling firmware upgrades.</p>
+        <div class="mt-6"><Button href="/newbridge/platform" variant="secondary">See the platform <Icon name="arrow-right" class="size-4" /></Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <CTASection title="Not sure which model fits?" text="Tell us the site — density, indoor or outdoor, budget — and we'll recommend and quote." />
+</BaseLayout>

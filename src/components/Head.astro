@@ -1,0 +1,67 @@
+---
+import { company } from '../data/site';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+const {
+  title,
+  description = company.description,
+  image = '/images/logo.png',
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title
+  ? `${title} — ${company.name}`
+  : `${company.name} — ${company.tagline}`;
+const canonical = new URL(Astro.url.pathname, company.url).href;
+const ogImage = new URL(image, company.url).href;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.legalName,
+  alternateName: company.name,
+  url: company.url,
+  logo: new URL('/images/logo.png', company.url).href,
+  slogan: company.tagline,
+  description: company.description,
+  identifier: company.ssmRegNo,
+  brand: { '@type': 'Brand', name: company.brand },
+  address: { '@type': 'PostalAddress', addressCountry: 'MY', addressRegion: 'Selangor' },
+};
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+<link rel="icon" type="image/png" href="/favicon-512.png" sizes="512x512" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#06161d" />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex,nofollow" />}
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="generator" content={Astro.generator} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={company.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />

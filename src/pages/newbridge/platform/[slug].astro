@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/ui/Section.astro';
+import Container from '../../../components/ui/Container.astro';
+import Button from '../../../components/ui/Button.astro';
+import Badge from '../../../components/ui/Badge.astro';
+import Icon from '../../../components/Icon.astro';
+import FeatureCard from '../../../components/ui/FeatureCard.astro';
+import CTASection from '../../../components/CTASection.astro';
+import { platformProducts } from '../../../data/site';
+
+export function getStaticPaths() {
+  return platformProducts.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const others = platformProducts.filter((x) => x.slug !== p.slug);
+const quoteHref = `/contact?interest=Newbridge Platform&product=${p.name}`;
+---
+
+<BaseLayout title={p.name} description={`${p.name} — ${p.tagline}. ${p.summary}`}>
+  <section class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-60" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 -z-10 glow-spectrum" aria-hidden="true"></div>
+    <Container class="py-14 sm:py-16">
+      <nav class="flex items-center gap-2 text-sm text-faint" aria-label="Breadcrumb">
+        <a href="/newbridge/platform" class="hover:text-brand-300">Platform</a>
+        <Icon name="chevron-right" class="size-3.5" />
+        <span class="text-muted">{p.name}</span>
+      </nav>
+      <div class="mt-6 max-w-3xl">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex size-12 items-center justify-center rounded-xl bg-brand-500/12 text-brand-300 ring-1 ring-brand-500/25"><Icon name={p.icon} class="size-6" /></span>
+          <Badge tone="brand">{p.reports} report templates</Badge>
+        </div>
+        <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">{p.name}</h1>
+        <p class="mt-3 text-xl font-semibold text-body">{p.tagline}</p>
+        <p class="mt-4 text-lg leading-relaxed text-muted">{p.summary}</p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          {p.modules.map((m) => <Badge tone="outline">{m}</Badge>)}
+        </div>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button href={quoteHref} size="lg" icon="arrow-right">Request a quote</Button>
+          <Button href={p.datasheet} variant="secondary" size="lg" download>Download datasheet <Icon name="download" class="size-4" /></Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <Section tone="ink">
+    <h2 class="text-2xl font-bold text-white">Capabilities</h2>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {p.features.map((f) => (<FeatureCard icon={f.icon} title={f.title}>{f.text}</FeatureCard>))}
+    </div>
+  </Section>
+
+  <Section tone="void">
+    <div class="rounded-2xl border border-line bg-panel p-8">
+      <div class="grid items-center gap-6 lg:grid-cols-[1.3fr_1fr]">
+        <div>
+          <h2 class="text-2xl font-bold text-white">The same console, deployed your way.</h2>
+          <p class="mt-3 text-muted">Run {p.short} as a serverless cloud subscription or on a Newbridge on-premise appliance. Identical web interface, identical features — a deployment choice, not a feature trade. Only management data reaches the control plane; user traffic stays local.</p>
+        </div>
+        <div class="flex flex-wrap gap-3 lg:justify-end">
+          <span class="inline-flex items-center gap-2 rounded-xl border border-line bg-void px-4 py-2.5 text-sm font-semibold text-body"><Icon name="cloud" class="size-4 text-brand-300" /> Cloud</span>
+          <span class="inline-flex items-center gap-2 rounded-xl border border-line bg-void px-4 py-2.5 text-sm font-semibold text-body"><Icon name="server" class="size-4 text-brand-300" /> On-premise</span>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="ink">
+    <h2 class="text-2xl font-bold text-white">The rest of the family</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {others.map((o) => (
+        <a href={`/newbridge/platform/${o.slug}`} class="group flex items-start gap-4 rounded-2xl border border-line bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-500/12 text-brand-300 ring-1 ring-brand-500/25"><Icon name={o.icon} class="size-5" /></span>
+          <span>
+            <span class="block font-bold text-white">{o.name}</span>
+            <span class="mt-1 block text-sm text-muted">{o.tagline}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <CTASection title={`Quote ${p.name}`} text="Cloud subscription or on-premise appliance — tell us the scale and we'll put together a quote." primaryHref={quoteHref} />
+</BaseLayout>

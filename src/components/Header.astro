@@ -1,0 +1,93 @@
+---
+import Container from './ui/Container.astro';
+import Logo from './Logo.astro';
+import Button from './ui/Button.astro';
+import Icon from './Icon.astro';
+import MobileNav from './react/MobileNav.tsx';
+import { nav } from '../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href);
+
+const linkBase = 'rounded-full px-3.5 py-2 text-sm font-semibold transition';
+const linkIdle = 'text-body/80 hover:bg-white/5 hover:text-white';
+const linkOn = 'text-brand-300';
+---
+
+<header class="sticky top-0 z-50 border-b border-line/60 bg-void/80 backdrop-blur-md" style="--header-h:64px">
+  <Container>
+    <div class="flex h-16 items-center justify-between gap-4">
+      <Logo variant="white" class="h-8 sm:h-9" />
+
+      <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+        <a href="/about" aria-current={isActive('/about') ? 'page' : undefined} class:list={[linkBase, isActive('/about') ? linkOn : linkIdle]}>About</a>
+
+        <!-- Newbridge mega-menu -->
+        <div class="group relative">
+          <a
+            href={nav.newbridge.href}
+            aria-haspopup="true"
+            aria-current={isActive('/newbridge') ? 'page' : undefined}
+            class:list={['inline-flex items-center gap-1', linkBase, isActive('/newbridge') ? linkOn : linkIdle]}
+          >
+            {nav.newbridge.label}
+            <Icon name="chevron-down" class="size-3.5 transition-transform duration-200 group-hover:rotate-180" />
+          </a>
+          <div class="invisible absolute left-1/2 top-full z-50 w-[46rem] max-w-[92vw] -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <div class="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-panel p-3 shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
+              {nav.newbridge.groups.map((g) => (
+                <div>
+                  <p class="px-3 pb-1.5 pt-2 text-[11px] font-bold uppercase tracking-wider text-faint">{g.title}</p>
+                  {g.items.map((it) => (
+                    <a href={it.href} class="block rounded-xl px-3 py-2 transition hover:bg-white/5">
+                      <span class="block text-sm font-semibold text-white">{it.label}</span>
+                      {'note' in it && it.note && <span class="mt-0.5 block text-xs text-muted">{it.note}</span>}
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Solutions dropdown -->
+        <div class="group relative">
+          <a
+            href={nav.solutions.href}
+            aria-haspopup="true"
+            aria-current={isActive('/solutions') ? 'page' : undefined}
+            class:list={['inline-flex items-center gap-1', linkBase, isActive('/solutions') ? linkOn : linkIdle]}
+          >
+            {nav.solutions.label}
+            <Icon name="chevron-down" class="size-3.5 transition-transform duration-200 group-hover:rotate-180" />
+          </a>
+          <div class="invisible absolute left-1/2 top-full z-50 w-[22rem] -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <div class="rounded-2xl border border-line bg-panel p-2 shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
+              {nav.solutions.items.map((it) => (
+                <a href={it.href} class="block rounded-xl px-3 py-2.5 transition hover:bg-white/5">
+                  <span class="block text-sm font-semibold text-white">{it.label}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {nav.links.map((l) => (
+          <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined} class:list={[linkBase, isActive(l.href) ? linkOn : linkIdle]}>{l.label}</a>
+        ))}
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <Button href="/contact" size="md" class="hidden sm:inline-flex">Request a Quote</Button>
+        <MobileNav
+          client:load
+          groups={nav.newbridge.groups.map((g) => ({ title: g.title, items: g.items.map((i) => ({ label: i.label, href: i.href })) }))}
+          solutions={nav.solutions.items.map((i) => ({ label: i.label, href: i.href }))}
+          links={nav.links.map((l) => ({ label: l.label, href: l.href }))}
+          currentPath={path}
+        />
+      </div>
+    </div>
+  </Container>
+</header>

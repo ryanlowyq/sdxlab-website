@@ -1,0 +1,30 @@
+---
+import Icon from '../Icon.astro';
+
+/**
+ * Icon + title + description card for feature grids. Dark theme.
+ */
+interface Props {
+  icon?: string;
+  title: string;
+  class?: string;
+}
+const { icon, title, class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'group relative rounded-2xl border border-line bg-panel p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-[var(--shadow-glow)]',
+    className,
+  ]}
+>
+  {icon && (
+    <div class="mb-4 inline-flex size-11 items-center justify-center rounded-xl bg-brand-500/12 text-brand-300 ring-1 ring-brand-500/25 transition-colors group-hover:bg-brand-500 group-hover:text-[#04231d]">
+      <Icon name={icon} class="size-5" />
+    </div>
+  )}
+  <h3 class="text-lg font-bold text-white">{title}</h3>
+  <div class="mt-2 text-sm leading-relaxed text-muted">
+    <slot />
+  </div>
+</div>

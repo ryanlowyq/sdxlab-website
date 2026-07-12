@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/ui/Section.astro';
+import Container from '../../../components/ui/Container.astro';
+import Button from '../../../components/ui/Button.astro';
+import Badge from '../../../components/ui/Badge.astro';
+import Icon from '../../../components/Icon.astro';
+import SectionHeading from '../../../components/ui/SectionHeading.astro';
+import CTASection from '../../../components/CTASection.astro';
+import { gateway } from '../../../data/site';
+
+const edgeServices = [
+  { icon: 'shield', title: 'Firewall', text: 'NAT firewalling and internet load balancing at the network edge.' },
+  { icon: 'globe', title: 'DHCP & DNS', text: 'A built-in DHCP server and DNS forwarding for on-site addressing.' },
+  { icon: 'users', title: 'Hotspot', text: 'Captive-portal hotspot services delivered locally, inside the building.' },
+  { icon: 'server', title: 'Web services', text: 'On-premise web serving for portal and local content.' },
+];
+---
+
+<BaseLayout title="Gateway & Appliances" description="The Newbridge Gateway enables the On-Premise edge module; on-premise controller appliances scale to 980 access points.">
+  <Section tone="void">
+    <div class="mx-auto max-w-3xl text-center">
+      <Badge tone="band6">Newbridge · Gateway</Badge>
+      <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Edge services for on-premise deployments.</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        The Newbridge Gateway enables the On-Premise module — firewall, DHCP, DNS forwarding, hotspot and web
+        services, running inside the building.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {edgeServices.map((s) => (
+        <div class="rounded-2xl border border-line bg-panel p-6">
+          <div class="inline-flex size-10 items-center justify-center rounded-lg bg-brand-500/12 text-brand-300 ring-1 ring-brand-500/25"><Icon name={s.icon} class="size-5" /></div>
+          <h3 class="mt-3 font-bold text-white">{s.title}</h3>
+          <p class="mt-1 text-sm text-muted">{s.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- The rule -->
+  <Section tone="spectrum">
+    <div class="mx-auto max-w-3xl rounded-2xl border border-line bg-panel p-8 text-center">
+      <Icon name="layers" class="mx-auto size-8 text-brand-300" />
+      <h2 class="mt-4 text-2xl font-bold text-white">The Gateway is what turns three modules into four.</h2>
+      <p class="mt-3 text-muted">
+        A CMC appliance ordered without a Gateway runs three modules — Network Controller, RADIUS and captive
+        portal. Ordered with one, it adds the On-Premise edge module. Cloud deployments have no Gateway, so the
+        On-Premise module is not available in the cloud.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Sizing -->
+  <Section tone="void">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Gateway sizing</h2>
+        <p class="mt-2 text-muted">Sized by concurrent devices.</p>
+        <div class="mt-6 overflow-hidden rounded-2xl border border-line">
+          <table class="w-full border-collapse text-left text-sm">
+            <tbody>
+              {gateway.sizing.map(([sku, cap], i) => (
+                <tr class={i % 2 ? 'bg-panel/40' : 'bg-panel'}>
+                  <td class="px-5 py-3 font-mono font-bold text-white">{sku}</td>
+                  <td class="border-l border-hair px-5 py-3 text-muted">{cap}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-white">On-premise appliances</h2>
+        <p class="mt-2 text-muted">Controller appliances, sized by managed access points. One MAP licence per access point.</p>
+        <div class="mt-6 overflow-hidden rounded-2xl border border-line">
+          <table class="w-full border-collapse text-left text-sm">
+            <tbody>
+              {gateway.appliances.map(([sku, cap], i) => (
+                <tr class={i % 2 ? 'bg-panel/40' : 'bg-panel'}>
+                  <td class="px-5 py-3 font-mono font-bold text-white">{sku}</td>
+                  <td class="border-l border-hair px-5 py-3 text-muted">{cap}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <CTASection title="Scoping an on-premise deployment?" text="Tell us the number of access points and whether you need edge services — we'll size the appliance and Gateway and quote it." />
+</BaseLayout>

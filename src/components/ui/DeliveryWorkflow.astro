@@ -1,0 +1,51 @@
+---
+import Icon from '../Icon.astro';
+/**
+ * Delivery-methodology workflow chart: a numbered vertical timeline of project
+ * phases, each with the concrete deliverable it produces. Signals a team that
+ * has run this process many times.
+ */
+interface Phase {
+  phase: string;
+  deliverable: string;
+  icon: string;
+}
+interface Props {
+  phases: Phase[];
+  class?: string;
+}
+const { phases, class: className = '' } = Astro.props;
+
+const palette = [
+  'bg-brand-500/12 text-brand-300 ring-brand-500/30',
+  'bg-lagoon-500/15 text-lagoon-300 ring-lagoon-500/30',
+  'bg-orchid-500/15 text-orchid-300 ring-orchid-500/30',
+];
+---
+
+<ol class:list={['relative', className]}>
+  {phases.map((p, i) => (
+    <li class="relative flex gap-4 pb-6 last:pb-0 sm:gap-5">
+      <!-- rail -->
+      <div class="relative flex w-11 shrink-0 justify-center">
+        {i < phases.length - 1 && (
+          <span class="absolute left-1/2 top-11 z-0 h-full w-px -translate-x-1/2 bg-line" aria-hidden="true"></span>
+        )}
+        <span class:list={['relative z-10 inline-flex size-11 items-center justify-center rounded-xl ring-1', palette[i % palette.length]]}>
+          <Icon name={p.icon} class="size-5" />
+        </span>
+      </div>
+      <!-- content -->
+      <div class="min-w-0 flex-1 rounded-xl border border-line bg-void p-4 sm:p-5">
+        <div class="flex items-baseline justify-between gap-3">
+          <h3 class="text-base font-bold text-white">{p.phase}</h3>
+          <span class="shrink-0 font-mono text-[11px] font-bold text-faint">{String(i + 1).padStart(2, '0')}</span>
+        </div>
+        <p class="mt-2 flex items-start gap-2 text-sm text-muted">
+          <span class="mt-px inline-flex shrink-0 items-center rounded-full bg-brand-500/12 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-300">Deliverable</span>
+          <span class="text-body">{p.deliverable}</span>
+        </p>
+      </div>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,50 @@
+---
+import Container from './Container.astro';
+
+/**
+ * Vertical section band with consistent rhythm + optional background tone.
+ * tone: void | ink | panel | spectrum
+ */
+interface Props {
+  tone?: 'void' | 'ink' | 'panel' | 'spectrum';
+  id?: string;
+  class?: string;
+  containerSize?: 'default' | 'narrow' | 'wide';
+  contained?: boolean;
+  grid?: boolean;
+}
+const {
+  tone = 'void',
+  id,
+  class: className = '',
+  containerSize = 'default',
+  contained = true,
+  grid = false,
+} = Astro.props;
+
+const tones = {
+  void: 'bg-void',
+  ink: 'bg-ink',
+  panel: 'bg-panel',
+  spectrum: 'bg-ink',
+};
+---
+
+<section
+  id={id}
+  class:list={['relative isolate py-16 sm:py-20 lg:py-24', tones[tone], className]}
+>
+  {grid && (
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-grid" aria-hidden="true" />
+  )}
+  {tone === 'spectrum' && (
+    <div class="pointer-events-none absolute inset-0 -z-10 glow-spectrum" aria-hidden="true" />
+  )}
+  {contained ? (
+    <Container size={containerSize}>
+      <slot />
+    </Container>
+  ) : (
+    <slot />
+  )}
+</section>

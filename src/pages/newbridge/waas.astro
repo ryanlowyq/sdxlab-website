@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import Container from '../../components/ui/Container.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Icon from '../../components/Icon.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import FeatureCard from '../../components/ui/FeatureCard.astro';
+import CTASection from '../../components/CTASection.astro';
+
+const steps = [
+  { n: '01', title: 'Survey & design', text: 'We survey the site, design the RF and wired layout, and agree the coverage and capacity targets.' },
+  { n: '02', title: 'Deploy & commission', text: 'We install, provision and commission the network — tested and accepted, not just powered on.' },
+  { n: '03', title: 'Managed subscription', text: 'Cloud management, support and hardware replacement run for the term. Refresh the hardware at renewal.' },
+];
+
+const included = [
+  { icon: 'wifi', title: 'Access points', text: 'Newbridge Wi-Fi 7 hardware, sized to the site.' },
+  { icon: 'cloud', title: 'Cloud management', text: 'Controller, IAM or CMC subscription for the term.' },
+  { icon: 'shield', title: 'Newbridge Support', text: 'Software and hardware support throughout.' },
+  { icon: 'refresh', title: 'VCARE replacement', text: 'Next-business-day advance hardware replacement.' },
+  { icon: 'scan', title: 'Commissioning', text: 'Testing, commissioning and user-acceptance testing.' },
+  { icon: 'users', title: 'Training', text: 'Administrator training so your team runs it with confidence.' },
+];
+
+const forWho = [
+  { title: 'Hotels', text: 'In-room Wi-Fi 7 and guest onboarding with no upfront capital outlay.' },
+  { title: 'Campuses', text: 'Campus-wide coverage that refreshes on a predictable cycle.' },
+  { title: 'System integrators', text: 'A managed model you can resell to your own customers.' },
+];
+---
+
+<BaseLayout title="Wi-Fi as a Service" description="Enterprise Wi-Fi 7 on a zero-CAPEX subscription — hardware, cloud management, support and hardware replacement in one.">
+  <section class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-60" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 -z-10 glow-spectrum" aria-hidden="true"></div>
+    <Container class="py-16 sm:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <Badge tone="band6"><span class="size-1.5 rounded-full bg-orchid-400"></span> Wi-Fi as a Service</Badge>
+        <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Enterprise Wi-Fi 7 with zero CAPEX.</h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          A single subscription that bundles the hardware, cloud management, support and next-business-day
+          hardware replacement — so you get an enterprise network without the upfront capital.
+        </p>
+        <div class="mt-8"><Button href="/contact?interest=Wi-Fi as a Service" size="lg" icon="arrow-right">Talk to us about WaaS</Button></div>
+      </div>
+    </Container>
+  </section>
+
+  <Section tone="ink">
+    <SectionHeading eyebrow="How it works" title="Survey, deploy, manage." />
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {steps.map((s) => (
+        <div class="rounded-2xl border border-line bg-panel p-6">
+          <p class="font-mono text-3xl font-extrabold text-spectrum">{s.n}</p>
+          <h3 class="mt-3 text-lg font-bold text-white">{s.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="void">
+    <SectionHeading eyebrow="What's included" title="Everything, in one subscription." />
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {included.map((i) => (<FeatureCard icon={i.icon} title={i.title}>{i.text}</FeatureCard>))}
+    </div>
+  </Section>
+
+  <Section tone="ink">
+    <SectionHeading eyebrow="Who it's for" title="Built for predictable, refreshable networks." />
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {forWho.map((w) => (
+        <div class="rounded-2xl border border-line bg-panel p-6">
+          <h3 class="text-lg font-bold text-white">{w.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{w.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <CTASection eyebrow="Zero CAPEX" title="Ask us to model WaaS for your site." text="Tell us the sites and coverage targets, and we'll design a Wi-Fi-as-a-Service proposal." primaryLabel="Talk to us about WaaS" primaryHref="/contact?interest=Wi-Fi as a Service" />
+</BaseLayout>

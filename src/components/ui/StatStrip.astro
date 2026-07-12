@@ -1,0 +1,20 @@
+---
+import type { Stat } from '../../data/site';
+/**
+ * Row of key-spec tiles (mono values). Used on product detail heroes.
+ */
+interface Props {
+  stats: Stat[];
+  class?: string;
+}
+const { stats, class: className = '' } = Astro.props;
+---
+
+<dl class:list={['grid grid-cols-2 gap-3 sm:grid-cols-4', className]}>
+  {stats.map((s) => (
+    <div class="rounded-xl border border-line bg-panel px-4 py-4">
+      <dt class="text-[11px] font-semibold uppercase tracking-wider text-faint">{s.label}</dt>
+      <dd class="mt-1 font-mono text-lg font-bold text-white">{s.value}</dd>
+    </div>
+  ))}
+</dl>

@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import Container from '../../components/ui/Container.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Icon from '../../components/Icon.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import FeatureCard from '../../components/ui/FeatureCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import Spectrum from '../../components/Spectrum.astro';
+import { platformProducts } from '../../data/site';
+
+const why = [
+  { icon: 'cpu', title: 'Engineered, not badged', text: 'We develop the firmware and the management software — the behaviour of every access point is defined in software, ours.' },
+  { icon: 'server', title: 'Cloud or on-premise', text: 'The same console, the same features, either way. Only management data reaches the cloud; user traffic stays on-site.' },
+  { icon: 'refresh', title: 'Zero-touch at scale', text: 'Register a serial and MAC and the device pulls its own configuration. Rolling firmware upgrades, scheduled off-peak.' },
+  { icon: 'users', title: 'Sold through partners', text: 'SDX LAB is the principal; system integrators deliver — with margin protection, engineering support and warranty backing.' },
+  { icon: 'shield', title: 'Enterprise security', text: 'WPA2 / WPA3, 802.1X / RADIUS, captive portal and private-VLAN isolation across the estate.' },
+  { icon: 'refresh', title: 'Zero-CAPEX option', text: 'Wi-Fi as a Service bundles hardware, cloud management and support into one 36-month subscription.' },
+];
+
+const screenshots = [
+  { src: '/images/platform/dashboard.png', label: 'Fleet dashboard' },
+  { src: '/images/platform/ap-overview.png', label: 'Access-point overview' },
+  { src: '/images/platform/reports.png', label: 'Reporting & analytics' },
+];
+---
+
+<BaseLayout title="Newbridge" description="The Newbridge wireless platform — Wi-Fi 7 access points and a cloud-or-on-premise management platform, engineered by SDX LAB.">
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-70" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 -z-10 glow-spectrum" aria-hidden="true"></div>
+    <Container class="py-16 sm:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <Badge tone="brand"><span class="size-1.5 rounded-full bg-brand-400"></span> Newbridge · by SDX LAB</Badge>
+        <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Enterprise Wi-Fi, engineered end to end.</h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          One platform: six access points and a three-product management suite — Controller, IAM and CMC —
+          cloud or on-premise. Built and supported by the principal.
+        </p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Button href="/newbridge/access-points" size="lg" icon="arrow-right">Access points</Button>
+          <Button href="/newbridge/platform" variant="secondary" size="lg">Management platform</Button>
+        </div>
+      </div>
+      <div class="mx-auto mt-12 max-w-3xl rounded-2xl border border-line bg-panel p-6">
+        <Spectrum />
+      </div>
+    </Container>
+  </section>
+
+  <!-- Family grid -->
+  <Section tone="ink">
+    <div class="grid gap-6 md:grid-cols-2">
+      <a href="/newbridge/access-points" class="group flex flex-col justify-between rounded-2xl border border-line bg-panel p-8 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-[var(--shadow-glow)]">
+        <div>
+          <Badge tone="brand">Access Points</Badge>
+          <h2 class="mt-4 text-2xl font-bold text-white">Six models, Wi-Fi 6 to Wi-Fi 7</h2>
+          <p class="mt-2 text-muted">Ceiling, wall-plate and outdoor — from an enterprise Wi-Fi 6 workhorse to tri-band flagships at 18.7 Gbps.</p>
+        </div>
+        <span class="mt-6 inline-flex items-center gap-1 font-semibold text-brand-300 transition group-hover:gap-2">Explore access points <Icon name="arrow-right" class="size-4" /></span>
+      </a>
+      <a href="/newbridge/platform" class="group flex flex-col justify-between rounded-2xl border border-line bg-panel p-8 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-[var(--shadow-glow)]">
+        <div>
+          <Badge tone="band6">Management Platform</Badge>
+          <h2 class="mt-4 text-2xl font-bold text-white">Three products, four modules</h2>
+          <p class="mt-2 text-muted">Controller for Wi-Fi, IAM for identity and guest access, CMC for everything — one console, cloud or on-premise.</p>
+        </div>
+        <span class="mt-6 inline-flex items-center gap-1 font-semibold text-brand-300 transition group-hover:gap-2">Explore the platform <Icon name="arrow-right" class="size-4" /></span>
+      </a>
+    </div>
+  </Section>
+
+  <!-- Why Newbridge -->
+  <Section tone="void" grid>
+    <SectionHeading eyebrow="Why Newbridge" title="An own-brand platform, not a rebadge.">
+      What makes “our own brand” real: we write the firmware and the management software, and we deploy it
+      the way each site needs.
+    </SectionHeading>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {why.map((w) => (<FeatureCard icon={w.icon} title={w.title}>{w.text}</FeatureCard>))}
+    </div>
+  </Section>
+
+  <!-- Screenshots -->
+  <Section tone="ink">
+    <SectionHeading eyebrow="One console" title="See the whole estate.">
+      Dashboards, access-point health and 27 report templates — administered from one place, cloud or on-premise.
+    </SectionHeading>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {screenshots.map((s) => (
+        <figure class="overflow-hidden rounded-2xl border border-line bg-panel">
+          <img src={s.src} alt={s.label} class="w-full object-cover" loading="lazy" decoding="async" />
+          <figcaption class="border-t border-hair px-4 py-3 text-sm font-semibold text-muted">{s.label}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </Section>
+
+  <!-- WaaS teaser -->
+  <Section tone="spectrum">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <Badge tone="band6">Wi-Fi as a Service</Badge>
+        <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">Enterprise Wi-Fi 7 with zero CAPEX.</h2>
+        <p class="mt-4 text-lg text-muted">A 36-month subscription that bundles the access points, cloud management, support and next-business-day hardware replacement into one monthly figure.</p>
+        <div class="mt-6"><Button href="/newbridge/waas" size="lg" icon="arrow-right">How WaaS works</Button></div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        {['Hardware included', 'Cloud licences', 'Newbridge Support', 'VCARE replacement'].map((t) => (
+          <div class="rounded-xl border border-line bg-panel px-4 py-5 text-center">
+            <Icon name="check" class="mx-auto size-6 text-brand-400" />
+            <p class="mt-2 text-sm font-semibold text-white">{t}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <CTASection
+    eyebrow="Partners"
+    title="Sell Newbridge as a partner."
+    text="SDX LAB is the principal — you deliver. Quote registration, engineering support and warranty backing."
+    primaryLabel="Become a partner"
+    primaryHref="/newbridge/partners"
+    secondaryLabel="Request a quote"
+    secondaryHref="/contact"
+  />
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Badge from '../components/ui/Badge.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import DownloadCard from '../components/ui/DownloadCard.astro';
+import CTASection from '../components/CTASection.astro';
+import { accessPoints, platformProducts } from '../data/site';
+---
+
+<BaseLayout title="Downloads" description="Newbridge datasheets — six access points and the Controller, IAM and CMC management platform. Free PDF downloads.">
+  <Section tone="void">
+    <div class="mx-auto max-w-3xl text-center">
+      <Badge tone="brand">Downloads</Badge>
+      <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Datasheets & documentation.</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        Product datasheets for the Newbridge line — free to download, no gate.
+      </p>
+    </div>
+
+    <div class="mt-14">
+      <div class="mb-6 flex items-center gap-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-brand-300">Access Points</h2>
+        <span class="h-px flex-1 bg-line"></span>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {accessPoints.map((ap) => (
+          <DownloadCard model={ap.model} title={ap.name} href={ap.datasheet} image={ap.image} />
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-14">
+      <div class="mb-6 flex items-center gap-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-brand-300">Management Platform</h2>
+        <span class="h-px flex-1 bg-line"></span>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {platformProducts.map((p) => (
+          <DownloadCard model={p.name} title={p.tagline} href={p.datasheet} />
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <CTASection title="Need something not listed?" text="Ask us for a quote, a full specification, or partner documentation." />
+</BaseLayout>

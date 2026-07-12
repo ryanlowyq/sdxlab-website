@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import Badge from '../../components/ui/Badge.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import FeatureCard from '../../components/ui/FeatureCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import { services } from '../../data/site';
+---
+
+<BaseLayout title="Support & Services" description="Newbridge support, VCARE hardware replacement, cloud subscriptions, professional services and administrator training.">
+  <Section tone="void">
+    <div class="mx-auto max-w-3xl text-center">
+      <Badge tone="brand">Newbridge · Services</Badge>
+      <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Support that keeps the network running.</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        Every deployment can be wrapped in the support, replacement and training that keep it healthy — in
+        one- to five-year terms.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((s) => (<FeatureCard icon={s.icon} title={s.title}>{s.text}</FeatureCard>))}
+    </div>
+  </Section>
+
+  <CTASection title="Add support and VCARE to your quote." text="Tell us the hardware and term you need, and we'll include support and hardware replacement in the quote." />
+</BaseLayout>

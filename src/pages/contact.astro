@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Badge from '../components/ui/Badge.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/react/ContactForm.tsx';
+import { contact, company } from '../data/site';
+---
+
+<BaseLayout title="Request a Quote" description="Tell us about your project — Newbridge Wi-Fi, a networking or surveillance project, or the partner program. We reply within one business day.">
+  <Section tone="void">
+    <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <Badge tone="brand">Request a Quote</Badge>
+        <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Tell us about your project.</h1>
+        <p class="mt-5 max-w-lg text-lg leading-relaxed text-muted">
+          Newbridge Wi-Fi, a full network build, or the partner program — send us the details and we'll come
+          back with a quote.
+        </p>
+
+        <dl class="mt-10 space-y-6">
+          <div class="flex items-start gap-3">
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-500/12 text-brand-300 ring-1 ring-brand-500/25"><Icon name="mail" class="size-5" /></span>
+            <div>
+              <dt class="text-sm font-semibold text-white">Email</dt>
+              <dd class="text-muted"><a href={`mailto:${contact.salesEmail}`} class="hover:text-brand-300">{contact.salesEmail}</a></dd>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-500/12 text-brand-300 ring-1 ring-brand-500/25"><Icon name="location" class="size-5" /></span>
+            <div>
+              <dt class="text-sm font-semibold text-white">{company.legalName}</dt>
+              <dd class="text-muted">{contact.address.line1}<br />{contact.address.line2}<br />{contact.address.line3}</dd>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-500/12 text-brand-300 ring-1 ring-brand-500/25"><Icon name="refresh" class="size-5" /></span>
+            <div>
+              <dt class="text-sm font-semibold text-white">Response time</dt>
+              <dd class="text-muted">{contact.responsePromise}</dd>
+            </div>
+          </div>
+        </dl>
+      </div>
+
+      <div class="rounded-2xl border border-line bg-panel p-6 sm:p-8">
+        <ContactForm client:load />
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

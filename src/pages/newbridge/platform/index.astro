@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/ui/Section.astro';
+import Container from '../../../components/ui/Container.astro';
+import Button from '../../../components/ui/Button.astro';
+import Badge from '../../../components/ui/Badge.astro';
+import Icon from '../../../components/Icon.astro';
+import SectionHeading from '../../../components/ui/SectionHeading.astro';
+import CTASection from '../../../components/CTASection.astro';
+import { platformProducts, moduleMatrix, gateway } from '../../../data/site';
+---
+
+<BaseLayout title="Management Platform" description="The Newbridge management platform — three products over four modules. One console, cloud or on-premise.">
+  <Section tone="void">
+    <div class="mx-auto max-w-3xl text-center">
+      <Badge tone="band6">Newbridge · Platform</Badge>
+      <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">One console. Cloud or on-premise. Three products, four modules.</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        Wi-Fi management, identity and guest access, and edge services — licensed by module, administered from
+        one place, with the same feature set whether you run it in the cloud or on an appliance.
+      </p>
+    </div>
+
+    <!-- Product cards -->
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {platformProducts.map((p) => (
+        <a href={`/newbridge/platform/${p.slug}`} class="group flex flex-col rounded-2xl border border-line bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-[var(--shadow-glow)]">
+          <div class="inline-flex size-11 items-center justify-center rounded-xl bg-brand-500/12 text-brand-300 ring-1 ring-brand-500/25"><Icon name={p.icon} class="size-5" /></div>
+          <h2 class="mt-4 text-xl font-bold text-white">{p.name}</h2>
+          <p class="mt-1 text-sm font-semibold text-brand-300">{p.reports} report templates</p>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.summary}</p>
+          <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-300 transition group-hover:gap-2">Details <Icon name="arrow-right" class="size-4" /></span>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Module matrix -->
+  <Section tone="ink">
+    <SectionHeading eyebrow="Licensed by module" title="What each product enables." align="left">
+      The platform is licensed by module, not by tiers. Here is what turns on where.
+    </SectionHeading>
+    <div class="mt-10 overflow-x-auto rounded-2xl border border-line">
+      <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+        <thead>
+          <tr class="bg-panel">
+            <th class="px-4 py-4 font-semibold text-muted">Module</th>
+            {moduleMatrix.columns.map((c) => (
+              <th class="border-l border-hair px-4 py-4 text-center font-bold text-white">{c.label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {moduleMatrix.modules.map((m, mi) => (
+            <tr class={mi % 2 ? 'bg-panel/40' : 'bg-void'}>
+              <th class="whitespace-nowrap px-4 py-3 text-left font-semibold text-body">{m}</th>
+              {moduleMatrix.columns.map((c) => (
+                <td class="border-l border-hair px-4 py-3 text-center">
+                  {c.on[mi] ? (
+                    <Icon name="check" class="mx-auto size-5 text-brand-400" title="Included" />
+                  ) : (
+                    <span class="text-faint" aria-label="Not included">—</span>
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 flex gap-2 text-sm text-muted"><Icon name="shield" class="mt-0.5 size-4 shrink-0 text-brand-300" /> {moduleMatrix.note}</p>
+  </Section>
+
+  <!-- Deployment -->
+  <Section tone="void">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="rounded-2xl border border-line bg-panel p-8">
+        <Icon name="cloud" class="size-8 text-brand-300" />
+        <h2 class="mt-4 text-2xl font-bold text-white">Cloud</h2>
+        <p class="mt-2 text-muted">A serverless subscription. Network Controller, RADIUS and captive portal, sized by managed access points, concurrent users and portals. Software support included for the term.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-panel p-8">
+        <Icon name="server" class="size-8 text-brand-300" />
+        <h2 class="mt-4 text-2xl font-bold text-white">On-premise</h2>
+        <p class="mt-2 text-muted">A Newbridge controller appliance — {gateway.appliances.map((a) => a[0]).join(' / ')} — with the same console. Add the Gateway for the On-Premise edge module.</p>
+        <div class="mt-6"><Button href="/newbridge/platform/gateway" variant="secondary">Gateway & appliances <Icon name="arrow-right" class="size-4" /></Button></div>
+      </div>
+    </div>
+    <p class="mt-6 flex gap-2 text-sm text-muted"><Icon name="lock" class="mt-0.5 size-4 shrink-0 text-brand-300" /> Split-plane architecture: only management and accounting data reaches the control plane. User traffic always stays local.</p>
+  </Section>
+
+  <CTASection title="Which product is right for you?" text="Only Wi-Fi management? Controller. Identity and guest access? IAM. Everything, one licence? CMC. We'll help you choose and quote." />
+</BaseLayout>

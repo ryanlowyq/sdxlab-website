@@ -1,0 +1,58 @@
+---
+/**
+ * The signature element: a tri-band spectrum bar. The teal → lagoon → purple
+ * sweep of the SDX LAB logo, rendered as the three Wi-Fi bands (2.4 / 5 / 6 GHz).
+ * CSS-only pulse; the global reduced-motion rule freezes it.
+ */
+interface Props {
+  class?: string;
+  labels?: boolean;
+}
+const { class: className = '', labels = true } = Astro.props;
+
+// Deterministic bar heights (no Math.random at build time).
+const heights = [
+  40, 62, 48, 70, 55, 44, 66, 52, // 2.4 GHz (teal)
+  58, 80, 64, 90, 72, 60, 84, 68, 76, 88, 63, 71, // 5 GHz (lagoon)
+  82, 95, 74, 100, 86, 78, 92, 69, 97, 83, // 6 GHz (orchid)
+];
+function bandClass(i: number) {
+  if (i < 8) return 'from-brand-400 to-brand-700';
+  if (i < 20) return 'from-lagoon-400 to-[#123f4d]';
+  return 'from-orchid-400 to-[#3a1d5a]';
+}
+---
+
+<div class:list={['spectrum', className]}>
+  <div class="flex h-full items-end gap-[3px]" aria-hidden="true">
+    {heights.map((h, i) => (
+      <span
+        class:list={['spectrum-bar flex-1 rounded-t-sm bg-gradient-to-t', bandClass(i)]}
+        style={`height:${h}%; animation-delay:${(i % 7) * 0.13}s`}
+      />
+    ))}
+  </div>
+  {labels && (
+    <div class="mt-2 flex font-mono text-[10px] uppercase tracking-wider text-faint">
+      <span class="basis-[26%] text-center">2.4 GHz</span>
+      <span class="basis-[39%] text-center">5 GHz</span>
+      <span class="basis-[35%] text-center">6 GHz<sup>1</sup></span>
+    </div>
+  )}
+</div>
+
+<style>
+  .spectrum { --bar-h: 96px; }
+  .spectrum > div:first-child { height: var(--bar-h); }
+  .spectrum-bar {
+    transform-origin: bottom;
+    animation: spectrum-pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes spectrum-pulse {
+    0%, 100% { transform: scaleY(0.55); opacity: 0.85; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spectrum-bar { animation: none; transform: scaleY(0.85); }
+  }
+</style>

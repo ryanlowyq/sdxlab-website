@@ -1,0 +1,25 @@
+---
+/**
+ * Single source of truth for the aggregate-PHY-rate and Malaysia 6 GHz
+ * footnotes. Defining the wording once means it can never drift across pages.
+ * variant: phy | indoor6 | outdoor6
+ */
+interface Props {
+  variant?: 'phy' | 'indoor6' | 'outdoor6';
+  class?: string;
+}
+const { variant = 'phy', class: className = '' } = Astro.props;
+
+const text = {
+  phy: 'Figures are aggregate theoretical PHY (link) rates — the sum of the per-band PHY rates — not user-achievable throughput. Actual data throughput and coverage vary with the environment, network design, placement and client devices.',
+  indoor6:
+    'In Malaysia, the 6 GHz band is limited to 5925–6425 MHz for indoor, low-power use per MCMC regulations; channels above 6425 MHz are disabled and not for use in Malaysia.',
+  outdoor6:
+    '6 GHz operation is not available outdoors in Malaysia. Outdoor deployments operate on the 2.4 GHz and 5 GHz bands per MCMC regulations.',
+}[variant];
+---
+
+<p class:list={['flex gap-2 text-xs leading-relaxed text-faint', className]}>
+  <span aria-hidden="true" class="font-mono text-brand-400">1</span>
+  <span>{text}</span>
+</p>

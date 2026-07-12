@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Container from '../components/ui/Container.astro';
+import Badge from '../components/ui/Badge.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import FeatureCard from '../components/ui/FeatureCard.astro';
+import CTASection from '../components/CTASection.astro';
+import { company } from '../data/site';
+
+const engineering = [
+  { icon: 'cpu', title: 'Firmware on Qualcomm silicon', text: 'Access-point firmware engineered on Qualcomm’s Wi-Fi 7 networking platform with the Qualcomm QSDK, plus our own proprietary driver and firmware work on top.' },
+  { icon: 'layers', title: 'Controller & IAM software', text: 'The management, RADIUS and captive-portal software behind the Newbridge platform — developed and maintained in-house.' },
+  { icon: 'scan', title: 'VMS integration', text: 'Video-management-system integration and customisation, tying surveillance into the wider network.' },
+  { icon: 'refresh', title: 'IT automation', text: 'Cloud provisioning, configuration management and deployment automation across a customer estate.' },
+  { icon: 'shield', title: 'Network access control', text: 'Identity-driven access control for wired and wireless networks.' },
+  { icon: 'globe', title: 'Systems integration', text: 'Cabling, networking, servers and surveillance delivered as one designed, built and supported estate.' },
+];
+
+const facts = [
+  { label: 'Company', value: company.legalName },
+  { label: 'Registration', value: `${company.ssmRegNo} (${company.ssmOld})` },
+  { label: 'Headquarters', value: 'Petaling Jaya, Selangor' },
+  { label: 'Brand', value: `Principal of ${company.brand}` },
+];
+---
+
+<BaseLayout title="About" description="SDX LAB — Software Defined Anything. Principal of the Newbridge wireless platform and a systems integrator engineering firmware, software and networks in Malaysia.">
+  <!-- SDX definition hero -->
+  <section class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-60" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 -z-10 glow-spectrum" aria-hidden="true"></div>
+    <Container class="py-16 sm:py-24">
+      <div class="mx-auto max-w-3xl text-center">
+        <Badge tone="brand"><span class="size-1.5 rounded-full bg-brand-400"></span> What SDX means</Badge>
+        <h1 class="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+          <span class="text-spectrum">SDX</span> — Software Defined Anything.
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          Hardware is only as good as the software that runs it. SDX LAB defines behaviour in software — the
+          firmware inside our access points, the platform that manages them, and the automation that ties a
+          customer's systems together. That is what lets us say the Newbridge line is genuinely our own.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Silicon & firmware R&D -->
+  <Section tone="ink">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <Badge tone="brand"><span class="size-1.5 rounded-full bg-brand-400"></span> Wireless R&amp;D</Badge>
+        <h2 class="mt-5 text-3xl font-extrabold text-white sm:text-4xl">Qualcomm silicon. Our firmware.</h2>
+        <p class="mt-5 text-lg leading-relaxed text-muted">
+          Every Newbridge access point is built on Qualcomm’s current-generation Wi-Fi 7 (802.11be)
+          networking platform — the same silicon named on our datasheets. We engineer the firmware on top of
+          it with the <span class="font-semibold text-body">Qualcomm QSDK</span> (Qualcomm Software Development
+          Kit), then layer our own <span class="font-semibold text-body">proprietary driver and firmware</span>
+          over that: RF tuning, feature enablement, regulatory calibration and tight integration with the
+          Newbridge controller.
+        </p>
+        <p class="mt-4 text-lg leading-relaxed text-muted">
+          That is the difference between assembling a radio and building one. How the hardware steers links,
+          onboards clients and reports to the cloud is defined in software we own — which is exactly what
+          <span class="text-spectrum font-semibold">Software Defined Anything</span> means for wireless.
+        </p>
+        <ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
+          {[
+            'Qualcomm Wi-Fi 7 (802.11be) platform',
+            'Firmware built with Qualcomm QSDK',
+            'Proprietary driver & firmware layer',
+            'RF & regulatory calibration',
+            'MLO and 320 MHz feature enablement',
+            'Controller & cloud integration',
+          ].map((f) => (
+            <li class="flex items-start gap-2.5 text-sm text-body"><Icon name="check" class="mt-0.5 size-5 shrink-0 text-brand-400" /> {f}</li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Firmware stack diagram -->
+      <figure class="relative overflow-hidden rounded-2xl border border-line bg-panel p-6 sm:p-7">
+        <div class="pointer-events-none absolute inset-0 -z-0 bg-grid opacity-60" aria-hidden="true"></div>
+        <figcaption class="relative mb-4 text-sm font-bold uppercase tracking-wider text-faint">The firmware stack</figcaption>
+        <div class="relative space-y-2.5">
+          <div class="flex items-center justify-between rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-3.5 shadow-[var(--shadow-glow)]">
+            <div class="flex items-center gap-3"><Icon name="cloud" class="size-5 text-brand-300" /><span class="text-sm font-semibold text-white">Controller & cloud integration</span></div>
+            <span class="rounded-full bg-brand-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-300">SDX LAB</span>
+          </div>
+          <div class="flex items-center justify-between rounded-xl border-2 border-brand-500/60 bg-brand-500/15 px-4 py-4">
+            <div class="flex items-center gap-3"><Icon name="bolt" class="size-5 text-brand-300" /><span class="text-sm font-bold text-white">Proprietary driver &amp; firmware</span></div>
+            <span class="rounded-full bg-brand-500 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#04231d]">Ours</span>
+          </div>
+          <div class="flex items-center justify-between rounded-xl border border-line bg-void px-4 py-3.5">
+            <div class="flex items-center gap-3"><Icon name="layers" class="size-5 text-muted" /><span class="text-sm font-semibold text-body">Qualcomm QSDK</span></div>
+            <span class="rounded-full bg-white/5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted">Qualcomm</span>
+          </div>
+          <div class="flex items-center justify-between rounded-xl border border-line bg-void px-4 py-3.5">
+            <div class="flex items-center gap-3"><Icon name="cpu" class="size-5 text-muted" /><span class="text-sm font-semibold text-body">Qualcomm Wi-Fi 7 silicon</span></div>
+            <span class="rounded-full bg-white/5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted">Qualcomm</span>
+          </div>
+        </div>
+        <p class="relative mt-4 text-xs text-faint">Proven Qualcomm silicon at the base; the software that defines the product is ours.</p>
+      </figure>
+    </div>
+  </Section>
+
+  <!-- Engineering / R&D -->
+  <Section tone="void">
+    <SectionHeading eyebrow="Engineering & R&D" title="We build, not just resell.">
+      The credibility behind an own-brand wireless platform is the engineering underneath it.
+    </SectionHeading>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {engineering.map((e) => (<FeatureCard icon={e.icon} title={e.title}>{e.text}</FeatureCard>))}
+    </div>
+  </Section>
+
+  <!-- Facts -->
+  <Section tone="ink">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {facts.map((f) => (
+        <div class="rounded-2xl border border-line bg-panel p-6">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-faint">{f.label}</p>
+          <p class="mt-2 font-semibold text-white">{f.value}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-8 max-w-2xl text-muted">
+      SDX LAB SDN BHD is a Malaysian company and the authorized principal of Newbridge products in Malaysia.
+      We design, build and support wireless and network infrastructure for education, hospitality and
+      enterprise — directly, and through a network of system-integrator partners.
+    </p>
+  </Section>
+
+  <CTASection title="Work with us." text="Whether you want to deploy Newbridge, integrate a network, or partner with us as a reseller — let's talk." secondaryLabel="Become a partner" secondaryHref="/newbridge/partners" />
+</BaseLayout>

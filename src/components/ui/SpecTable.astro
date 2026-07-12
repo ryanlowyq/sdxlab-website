@@ -1,0 +1,29 @@
+---
+import type { SpecGroup } from '../../data/site';
+/**
+ * Grouped specification table. Keys left, mono values right.
+ */
+interface Props {
+  groups: SpecGroup[];
+  class?: string;
+}
+const { groups, class: className = '' } = Astro.props;
+---
+
+<div class:list={['grid gap-6 sm:grid-cols-2', className]}>
+  {groups.map((g) => (
+    <div class="overflow-hidden rounded-2xl border border-line bg-panel">
+      <div class="border-b border-hair bg-white/[0.02] px-5 py-3">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-300">{g.title}</h3>
+      </div>
+      <dl class="divide-y divide-hair">
+        {g.rows.map(([k, v]) => (
+          <div class="flex gap-4 px-5 py-3">
+            <dt class="w-2/5 shrink-0 text-sm text-muted">{k}</dt>
+            <dd class="w-3/5 font-mono text-sm text-body">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  ))}
+</div>

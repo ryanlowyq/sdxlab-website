@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import Container from '../../components/ui/Container.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Icon from '../../components/Icon.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import CTASection from '../../components/CTASection.astro';
+import { solutions, industries } from '../../data/site';
+---
+
+<BaseLayout title="Solutions & Integration" description="SDX LAB is a systems integrator — structured cabling, enterprise networking, servers and storage, security and surveillance, and managed services, across education, hospitality and enterprise.">
+  <section class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-60" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 -z-10 glow-spectrum" aria-hidden="true"></div>
+    <Container class="py-16 sm:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <Badge tone="band5">Solutions & Integration</Badge>
+        <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Design, supply, build, support — one integrator.</h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          Beyond the Newbridge wireless platform, SDX LAB delivers the whole network: the cabling underneath,
+          the switching and servers around it, the surveillance on top, and the contracts that keep it running.
+        </p>
+        <div class="mt-8"><Button href="/contact" size="lg" icon="arrow-right">Scope my project</Button></div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Solution cards → individual pages -->
+  <Section tone="ink">
+    <SectionHeading eyebrow="What we deliver" title="Five solutions, one accountable team." />
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {solutions.map((s) => (
+        <a href={`/solutions/${s.slug}`} class="group flex flex-col rounded-2xl border border-line bg-panel p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-[var(--shadow-glow)]">
+          <div class="inline-flex size-11 items-center justify-center rounded-xl bg-brand-500/12 text-brand-300 ring-1 ring-brand-500/25 transition-colors group-hover:bg-brand-500 group-hover:text-[#04231d]"><Icon name={s.icon} class="size-5" /></div>
+          <h2 class="mt-4 text-lg font-bold text-white">{s.title}</h2>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.summary}</p>
+          <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-300 transition group-hover:gap-2">Explore <Icon name="arrow-right" class="size-4" /></span>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Sectors we serve (industries merged in) -->
+  <Section id="sectors" tone="void">
+    <SectionHeading eyebrow="Sectors we serve" title="Proven where it matters.">
+      The same solutions, tuned to the demands of each environment — across Malaysia.
+    </SectionHeading>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {industries.map((ind) => (
+        <div class="rounded-2xl border border-line bg-panel p-6">
+          <div class="inline-flex size-11 items-center justify-center rounded-xl bg-brand-500/12 text-brand-300 ring-1 ring-brand-500/25"><Icon name={ind.icon} class="size-5" /></div>
+          <h3 class="mt-4 text-lg font-bold text-white">{ind.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{ind.summary}</p>
+          <ul class="mt-4 space-y-2">
+            {ind.points.map((p) => (
+              <li class="flex items-start gap-2 text-sm text-muted"><Icon name="check" class="mt-0.5 size-4 shrink-0 text-brand-400" /> {p}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- For SIs -->
+  <Section tone="spectrum">
+    <div class="mx-auto max-w-3xl rounded-2xl border border-line bg-panel p-8 text-center">
+      <Icon name="users" class="mx-auto size-8 text-brand-300" />
+      <h2 class="mt-4 text-2xl font-bold text-white">For system integrators</h2>
+      <p class="mt-3 text-muted">Most of our Newbridge wireless business is delivered through partners. If you're an SI, we're your principal, not your competitor — with margin protection, engineering support and warranty backing.</p>
+      <div class="mt-6"><Button href="/newbridge/partners">Become a partner <Icon name="arrow-right" class="size-4" /></Button></div>
+    </div>
+  </Section>
+
+  <CTASection title="Have a project to scope?" text="Cabling, networking, servers, surveillance or software — tell us the scope and we'll quote it." primaryLabel="Scope my project" />
+</BaseLayout>

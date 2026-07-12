@@ -1,0 +1,82 @@
+---
+import Container from './ui/Container.astro';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { company, contact, nav, platformProducts } from '../data/site';
+const year = 2026;
+
+const newbridgeLinks = [
+  { label: 'Access Points', href: '/newbridge/access-points' },
+  { label: 'Platform', href: '/newbridge/platform' },
+  { label: 'Wi-Fi as a Service', href: '/newbridge/waas' },
+  { label: 'Support & Services', href: '/newbridge/services' },
+  { label: 'Become a Partner', href: '/newbridge/partners' },
+];
+const companyLinks = [
+  { label: 'About & R&D', href: '/about' },
+  { label: 'Downloads', href: '/downloads' },
+  { label: 'Contact', href: '/contact' },
+];
+---
+
+<footer class="border-t border-line bg-ink text-muted">
+  <Container class="py-14">
+    <div class="grid gap-10 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr]">
+      <div class="max-w-xs">
+        <Logo variant="white" class="h-10" href="/" />
+        <p class="mt-4 text-sm leading-relaxed">
+          <span class="font-semibold text-brand-300">SDX</span> — Software Defined Anything.
+          Principal of the {company.brand} wireless platform and systems integrator, Malaysia.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-white">Newbridge</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {newbridgeLinks.map((l) => (
+            <li><a href={l.href} class="transition hover:text-white">{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-white">Solutions</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {nav.solutions.items.map((l) => (
+            <li><a href={l.href} class="transition hover:text-white">{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-white">Company</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {companyLinks.map((l) => (
+            <li><a href={l.href} class="transition hover:text-white">{l.label}</a></li>
+          ))}
+          <li><a href="/privacy" class="transition hover:text-white">Privacy Policy</a></li>
+          <li><a href="/terms" class="transition hover:text-white">Terms of Use</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-white">Contact</h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex items-start gap-2.5">
+            <Icon name="mail" class="mt-0.5 size-4 shrink-0 text-brand-400" />
+            <a href={`mailto:${contact.salesEmail}`} class="transition hover:text-white">{contact.salesEmail}</a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <Icon name="location" class="mt-0.5 size-4 shrink-0 text-brand-400" />
+            <span>{contact.address.line1}<br />{contact.address.line2}<br />{contact.address.line3}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {company.legalName}. All rights reserved. · {company.ssmRegNo} ({company.ssmOld})</p>
+      <p>{company.brand} is a trademark of {company.legalName}.</p>
+    </div>
+  </Container>
+</footer>

@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+/* ----------------------------------------------------------------------------
+   SDX LAB / Newbridge — "Spectrum Dark" design tokens
+   Palette sampled from the SDX LAB logo: petrol ink + a teal → lagoon → purple
+   swirl. That same sweep is mapped to the three Wi-Fi bands:
+     2.4 GHz = teal (brand)  ·  5 GHz = lagoon  ·  6 GHz = orchid
+---------------------------------------------------------------------------- */
+@theme {
+  /* Dark surfaces */
+  --color-void: #06161d;   /* page background */
+  --color-ink: #0a1a22;    /* deep sections */
+  --color-panel: #0c222c;  /* cards */
+  --color-panel-2: #103240;/* raised / hover */
+
+  /* Lines & text */
+  --color-line: #1c4555;
+  --color-hair: #143b49;
+  --color-body: #e6eff2;
+  --color-muted: #8aa3ac;
+  --color-faint: #557480;
+
+  /* Brand teal (primary accent) — from the logo "X" mark */
+  --color-brand-300: #6fe0ce;
+  --color-brand-400: #43c8b2;
+  --color-brand-500: #2fb39d;
+  --color-brand-600: #1f8e7c;
+  --color-brand-700: #166a5d;
+
+  /* Lagoon (5 GHz) */
+  --color-lagoon-300: #6ed6e6;
+  --color-lagoon-400: #3ab6cc;
+  --color-lagoon-500: #2e93a6;
+
+  /* Orchid / purple (6 GHz) — the swirl sweep */
+  --color-orchid-300: #c98fe0;
+  --color-orchid-400: #a85cc7;
+  --color-orchid-500: #7c3ea6;
+  --color-orchid-600: #6b2d92;
+
+  /* Band aliases (semantic) */
+  --color-band-24: #35a695;
+  --color-band-5: #2e93a6;
+  --color-band-6: #7c4dd0;
+
+  /* Typography — Plus Jakarta Sans (display), Inter (body), system mono (data) */
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif,
+    system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Consolas,
+    'Liberation Mono', monospace;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 30px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 0 1px rgba(47, 179, 157, 0.25), 0 18px 50px rgba(47, 179, 157, 0.14);
+}
+
+/* ----------------------------------------------------------------------------
+   Base
+---------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-void);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-body);
+    background-color: var(--color-void);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-500);
+    color: #04231d;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Reusable utilities
+---------------------------------------------------------------------------- */
+@layer components {
+  /* Teal→lagoon→purple gradient text — the logo swirl as type accent */
+  .text-spectrum {
+    background-image: linear-gradient(
+      95deg,
+      var(--color-brand-400),
+      var(--color-lagoon-400) 48%,
+      var(--color-orchid-400)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(120, 200, 210, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(120, 200, 210, 0.05) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+
+  /* Coverage-glow: teal + purple light pools behind heroes */
+  .glow-spectrum {
+    background:
+      radial-gradient(50% 55% at 12% 0%, rgba(47, 179, 157, 0.20), transparent 60%),
+      radial-gradient(46% 55% at 92% 8%, rgba(124, 77, 208, 0.20), transparent 62%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

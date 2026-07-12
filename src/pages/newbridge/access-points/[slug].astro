@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/ui/Section.astro';
+import Container from '../../../components/ui/Container.astro';
+import Button from '../../../components/ui/Button.astro';
+import Badge from '../../../components/ui/Badge.astro';
+import Icon from '../../../components/Icon.astro';
+import FeatureCard from '../../../components/ui/FeatureCard.astro';
+import StatStrip from '../../../components/ui/StatStrip.astro';
+import SpecTable from '../../../components/ui/SpecTable.astro';
+import ComplianceNote from '../../../components/ui/ComplianceNote.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import CTASection from '../../../components/CTASection.astro';
+import { accessPoints } from '../../../data/site';
+
+export function getStaticPaths() {
+  return accessPoints.map((ap) => ({ params: { slug: ap.slug }, props: { ap } }));
+}
+
+const { ap } = Astro.props;
+const bandTone = ap.wifi === 'Wi-Fi 6' ? 'band5' : 'brand';
+const related = accessPoints.filter((a) => a.slug !== ap.slug && a.family === ap.family).slice(0, 3);
+const fallbackRelated = accessPoints.filter((a) => a.slug !== ap.slug).slice(0, 3);
+const relatedAps = related.length ? related : fallbackRelated;
+const quoteHref = `/contact?interest=Newbridge Access Points&product=${ap.model}`;
+---
+
+<BaseLayout title={ap.model} description={`${ap.model} — ${ap.name}. ${ap.summary}`}>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-60" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 -z-10 glow-spectrum" aria-hidden="true"></div>
+    <Container class="py-14 sm:py-16">
+      <nav class="flex items-center gap-2 text-sm text-faint" aria-label="Breadcrumb">
+        <a href="/newbridge/access-points" class="hover:text-brand-300">Access Points</a>
+        <Icon name="chevron-right" class="size-3.5" />
+        <span class="text-muted">{ap.model}</span>
+      </nav>
+      <div class="mt-6 grid items-center gap-10 lg:grid-cols-[1fr_0.9fr]">
+        <div>
+          <div class="flex flex-wrap gap-2">
+            {ap.badges.map((b) => <Badge tone={bandTone}>{b}</Badge>)}
+          </div>
+          <h1 class="mt-4 font-mono text-3xl font-extrabold text-white sm:text-4xl">{ap.model}</h1>
+          <p class="mt-2 text-xl font-semibold text-body">{ap.name}</p>
+          <p class="mt-4 max-w-xl text-lg leading-relaxed text-muted">{ap.summary}</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href={quoteHref} size="lg" icon="arrow-right">Request a quote</Button>
+            <Button href={ap.datasheet} variant="secondary" size="lg" download>Download datasheet <Icon name="download" class="size-4" /></Button>
+          </div>
+        </div>
+        <div class="relative flex items-center justify-center">
+          <div class="absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle,rgba(47,179,157,0.14),transparent_65%)] blur-2xl" aria-hidden="true"></div>
+          <img src={ap.image} alt={`${ap.model} access point`} class="max-h-72 w-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]" loading="eager" decoding="async" />
+        </div>
+      </div>
+      <div class="mt-10"><StatStrip stats={ap.stats} /></div>
+    </Container>
+  </section>
+
+  <!-- Capabilities -->
+  <Section tone="ink">
+    <h2 class="text-2xl font-bold text-white">Key capabilities</h2>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {ap.features.map((f) => (<FeatureCard icon={f.icon} title={f.title}>{f.text}</FeatureCard>))}
+    </div>
+  </Section>
+
+  <!-- Specs -->
+  <Section tone="void">
+    <h2 class="text-2xl font-bold text-white">Specifications</h2>
+    <div class="mt-8"><SpecTable groups={ap.specGroups} /></div>
+    <div class="mt-6 space-y-2">
+      <ComplianceNote variant="phy" />
+      {ap.sixGhz === 'indoor' && <ComplianceNote variant="indoor6" />}
+      {ap.sixGhz === 'outdoor-unavailable' && <ComplianceNote variant="outdoor6" />}
+    </div>
+  </Section>
+
+  <!-- Managed by -->
+  <Section tone="spectrum">
+    <div class="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <Badge tone="brand">Managed</Badge>
+        <h2 class="mt-4 text-2xl font-bold text-white sm:text-3xl">Runs standalone, or under one console.</h2>
+        <p class="mt-4 text-lg text-muted">Zero-touch provisioning, live telemetry and rolling firmware upgrades from Newbridge Controller or CMC — cloud or on-premise. Only management data leaves the site; user traffic stays local.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href="/newbridge/platform" variant="secondary">Platform overview</Button>
+          <Button href="/newbridge/waas" variant="ghost">Wi-Fi as a Service</Button>
+        </div>
+      </div>
+      <ul class="grid gap-3">
+        {['Zero-touch provisioning', 'Automated rolling firmware', 'Live Link telemetry', 'Reporting & analytics'].map((t) => (
+          <li class="flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3 text-body"><Icon name="check" class="size-5 shrink-0 text-brand-400" /> {t}</li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <!-- Related -->
+  <Section tone="void">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-2xl font-bold text-white">Related access points</h2>
+      <Button href="/newbridge/access-points" variant="ghost">All six <Icon name="arrow-right" class="size-4" /></Button>
+    </div>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {relatedAps.map((r) => <ProductCard ap={r} />)}
+    </div>
+  </Section>
+
+  <CTASection title={`Quote the ${ap.model}`} text="Tell us quantities and sites, and we'll put together a quote — with support and VCARE options." primaryHref={quoteHref} />
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import { company } from '../data/site';
+---
+
+<BaseLayout title="Terms of Use" noindex>
+  <Section tone="void" containerSize="narrow">
+    <h1 class="text-3xl font-extrabold text-white sm:text-4xl">Terms of Use</h1>
+    <div class="mt-8 space-y-6 text-muted [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-white">
+      <p>This website is operated by {company.legalName}. By using it, you agree to these terms.</p>
+
+      <h2>Information only</h2>
+      <p>Content on this site — product descriptions, specifications and datasheets — is provided for general information. Specifications and availability may change without notice. Nothing here is a binding offer; quotations are issued separately.</p>
+
+      <h2>Product specifications</h2>
+      <p>Wireless performance figures are aggregate theoretical PHY (link) rates, not user-achievable throughput, and vary with the environment, network design and client devices. Supported channels and transmit power vary by country and are subject to local regulatory requirements.</p>
+
+      <h2>Trademarks</h2>
+      <p>Newbridge is a trademark of {company.legalName}. Other company and product names may be trademarks of their respective owners.</p>
+
+      <h2>Liability</h2>
+      <p>This site is provided “as is”, without warranties of any kind. {company.legalName} is not liable for any loss arising from reliance on its content.</p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of Malaysia.</p>
+    </div>
+  </Section>
+</BaseLayout>

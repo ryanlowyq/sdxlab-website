@@ -1,0 +1,25 @@
+---
+import { company } from '../data/site';
+/**
+ * SDX LAB horizontal logo. variant "white" recolors the wordmark for dark
+ * surfaces (the swirl mark keeps its colour). Default is the white variant,
+ * since the whole site is dark.
+ */
+interface Props {
+  variant?: 'color' | 'white';
+  class?: string;
+  href?: string | null;
+}
+const { variant = 'white', class: className = 'h-9', href = '/' } = Astro.props;
+const src = variant === 'white' ? '/images/logo-white.png' : '/images/logo.png';
+---
+
+{
+  href ? (
+    <a href={href} class="inline-flex items-center" aria-label={`${company.name} home`}>
+      <img src={src} alt={`${company.legalName} logo`} width="1024" height="289" class:list={['w-auto', className]} loading="eager" decoding="async" />
+    </a>
+  ) : (
+    <img src={src} alt={`${company.legalName} logo`} width="1024" height="289" class:list={['w-auto', className]} loading="eager" decoding="async" />
+  )
+}

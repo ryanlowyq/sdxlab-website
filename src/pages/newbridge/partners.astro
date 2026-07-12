@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import Container from '../../components/ui/Container.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Icon from '../../components/Icon.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import FeatureCard from '../../components/ui/FeatureCard.astro';
+import CTASection from '../../components/CTASection.astro';
+
+const value = [
+  { icon: 'shield', title: 'Margin protection', text: 'Register your opportunities and quote with confidence that your deal is protected.' },
+  { icon: 'cpu', title: 'Principal-direct engineering', text: 'Talk to the people who build the firmware and the platform — not a distributor tier removed from it.' },
+  { icon: 'document', title: 'LOA & warranty backing', text: 'Letters of authorization and warranty backing you can put in front of your own customers.' },
+  { icon: 'users', title: 'Training & certification', text: 'Hands-on training so your engineers deploy and support Newbridge with confidence.' },
+  { icon: 'refresh', title: 'WaaS resale model', text: 'Resell Wi-Fi as a Service and turn hardware sales into recurring, managed revenue.' },
+  { icon: 'layers', title: 'One platform to learn', text: 'Access points and a three-product management suite that share a single console.' },
+];
+---
+
+<BaseLayout title="Become a Partner" description="Newbridge is sold through partners. SDX LAB is the principal; system integrators deliver — with margin protection, engineering support and warranty backing.">
+  <section class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-60" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 -z-10 glow-spectrum" aria-hidden="true"></div>
+    <Container class="py-16 sm:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <Badge tone="brand">Newbridge · Partners</Badge>
+        <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Newbridge is sold through partners.</h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          SDX LAB is the principal. System integrators deliver — and we back them with engineering, warranty
+          and a model that protects their margin. We're your principal, not your competitor.
+        </p>
+        <div class="mt-8"><Button href="/contact?interest=Partner Program" size="lg" icon="arrow-right">Apply to become a partner</Button></div>
+      </div>
+    </Container>
+  </section>
+
+  <Section tone="ink">
+    <SectionHeading eyebrow="Why partner with us" title="A principal that helps you win." />
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {value.map((v) => (<FeatureCard icon={v.icon} title={v.title}>{v.text}</FeatureCard>))}
+    </div>
+  </Section>
+
+  <Section tone="void">
+    <div class="mx-auto max-w-3xl rounded-2xl border border-line bg-panel p-8 text-center">
+      <p class="font-mono text-4xl font-extrabold text-spectrum">28+</p>
+      <p class="mt-2 text-lg font-semibold text-white">active channel and end customers across Malaysia</p>
+      <p class="mt-2 text-sm text-muted">System integrators, education, hospitality and enterprise — delivered through our partner network.</p>
+    </div>
+  </Section>
+
+  <CTASection eyebrow="Partner program" title="Apply to become a Newbridge partner." text="Tell us about your business and the markets you serve, and we'll be in touch about the partner program." primaryLabel="Apply now" primaryHref="/contact?interest=Partner Program" />
+</BaseLayout>
