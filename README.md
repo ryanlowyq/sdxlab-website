@@ -1,23 +1,25 @@
 # SDX LAB / Newbridge website
 
 Marketing + catalogue site for SDX LAB SDN BHD and the Newbridge wireless brand.
-Static Astro, "Spectrum Dark" theme, deployed on Cloudflare. Quote-driven — no prices.
+Static Astro, "Spectrum Dark" theme, deployed on Vercel. Quote-driven — no prices.
 
 ## Stack
 
 - **Astro 5** (static output) + **React 19** islands (mobile nav, quote form)
 - **Tailwind CSS v4** — design tokens in `src/styles/global.css`
 - Self-hosted fonts (Inter + Plus Jakarta Sans via Fontsource)
-- `@astrojs/cloudflare` adapter; contact endpoint emails via Resend
+- `@astrojs/vercel` adapter; contact endpoint emails via Resend
 
 ## Commands
 
 ```bash
 npm install
 npm run dev       # local dev at http://localhost:4321
-npm run build     # static build → dist/
-npm run preview   # requires wrangler; or serve dist/ statically
+npm run build     # build → .vercel/output (static pages + serverless contact fn)
 ```
+
+For local email testing, copy `.env.example` to `.env` and set `RESEND_API_KEY`
+(`.env` is gitignored). The form logs leads and still confirms if the key is unset.
 
 ## Structure
 
@@ -36,7 +38,10 @@ npm run preview   # requires wrangler; or serve dist/ statically
 - Malaysia 6 GHz = 5925–6425 MHz indoor only — use `ComplianceNote.astro` (single-sourced).
 - No customer names — sectors and aggregate counts only.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Vercel)
 
-Build command `npm run build`, output `dist/`. Set `RESEND_API_KEY` as a Pages secret
-for the contact form (it logs leads and still confirms if unset).
+Import the repo in Vercel — framework preset **Astro** (build `npm run build`, output
+handled by the adapter). Add an Environment Variable **`RESEND_API_KEY`** (the contact
+form logs leads and still confirms if unset). Node is pinned to 22.x via `engines`.
+Verify `sdxlab.com` in Resend and set `FROM_EMAIL` in `src/pages/api/contact.ts` to an
+address on the domain before real quotes will deliver.

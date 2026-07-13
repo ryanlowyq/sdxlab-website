@@ -1,3 +1,0 @@
-# Copy to .dev.vars for local dev, and set as a Cloudflare Pages secret for production.
-# Optional: the contact form logs leads if unset (nothing is lost), and emails them if set.
-RESEND_API_KEY=

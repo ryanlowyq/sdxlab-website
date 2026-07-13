@@ -1,6 +1,7 @@
 # build output
 dist/
 .astro/
+.vercel/
 
 # dependencies
 node_modules/
@@ -11,9 +12,11 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables
+# environment variables (keep .env.example, ignore the rest)
 .env
 .env.production
+.env.local
+.env*.local
 .dev.vars
 
 # macOS
@@ -23,13 +26,7 @@ pnpm-debug.log*
 .vscode/
 .idea/
 
-# cloudflare
+# tooling artifacts
 .wrangler/
-
-# vercel
-.vercel/
-
 .playwright-mcp
-
-# gstack local artifacts
 .gstack/
