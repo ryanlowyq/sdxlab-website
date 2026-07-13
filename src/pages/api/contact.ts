@@ -3,7 +3,8 @@ import type { APIRoute } from 'astro';
 export const prerender = false;
 
 const TO_EMAIL = 'sales@sdxlab.com';
-const FROM_EMAIL = 'SDX LAB Website <onboarding@resend.dev>';
+// Requires sdxlab.com verified in Resend (SPF/DKIM). Until then, sends are rejected.
+const FROM_EMAIL = 'SDX LAB Website <no-reply@sdxlab.com>';
 
 function esc(s: unknown): string {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
