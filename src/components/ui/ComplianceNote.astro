@@ -20,6 +20,6 @@ const text = {
 ---
 
 <p class:list={['flex gap-2 text-xs leading-relaxed text-faint', className]}>
-  <span aria-hidden="true" class="font-mono text-brand-400">1</span>
+  <span aria-hidden="true" class="font-mono text-brand-400">{variant === 'phy' ? 1 : 2}</span>
   <span>{text}</span>
 </p>

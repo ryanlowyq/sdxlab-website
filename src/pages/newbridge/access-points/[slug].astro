@@ -23,6 +23,8 @@ const related = accessPoints.filter((a) => a.slug !== ap.slug && a.family === ap
 const fallbackRelated = accessPoints.filter((a) => a.slug !== ap.slug).slice(0, 3);
 const relatedAps = related.length ? related : fallbackRelated;
 const quoteHref = `/contact?interest=Newbridge Access Points&product=${ap.model}`;
+// The 6 GHz footnote (²) below hangs off the Bands row.
+const specGroups = ap.sixGhz === 'none' ? ap.specGroups : ap.specGroups.map((g) => ({ ...g, rows: g.rows.map(([k, v]) => [k === 'Bands' ? 'Bands²' : k, v] as [string, string]) }));
 ---
 
 <BaseLayout title={ap.model} description={`${ap.model} — ${ap.name}. ${ap.summary}`}>
@@ -69,7 +71,7 @@ const quoteHref = `/contact?interest=Newbridge Access Points&product=${ap.model}
   <!-- Specs -->
   <Section tone="void">
     <h2 class="text-2xl font-bold text-white">Specifications</h2>
-    <div class="mt-8"><SpecTable groups={ap.specGroups} /></div>
+    <div class="mt-8"><SpecTable groups={specGroups} /></div>
     <div class="mt-6 space-y-2">
       <ComplianceNote variant="phy" />
       {ap.sixGhz === 'indoor' && <ComplianceNote variant="indoor6" />}

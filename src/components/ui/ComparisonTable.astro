@@ -9,7 +9,7 @@ const perFamily = aps !== accessPoints;
 const allRows: { label: string; get: (ap: (typeof accessPoints)[number]) => string }[] = [
   { label: 'Wi-Fi', get: (a) => a.wifi },
   { label: 'Placement', get: (a) => a.familyLabel },
-  { label: 'Bands', get: (a) => a.bands },
+  { label: 'Bands²', get: (a) => a.bands },
   { label: 'Streams', get: (a) => a.streams },
   { label: 'Aggregate PHY rate¹', get: (a) => a.phyRate },
   { label: 'Wired uplink', get: (a) => a.uplink },
