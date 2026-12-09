@@ -1,9 +1,12 @@
 ---
 import { accessPoints } from '../../data/site';
 /**
- * Access-point family comparison. Scrolls horizontally on small screens.
+ * Access-point comparison. Scrolls horizontally on small screens.
+ * Pass `aps` to compare one placement family; the Placement row is then dropped.
  */
-const rows: { label: string; get: (ap: (typeof accessPoints)[number]) => string }[] = [
+const { aps = accessPoints } = Astro.props as { aps?: typeof accessPoints };
+const perFamily = aps !== accessPoints;
+const allRows: { label: string; get: (ap: (typeof accessPoints)[number]) => string }[] = [
   { label: 'Wi-Fi', get: (a) => a.wifi },
   { label: 'Placement', get: (a) => a.familyLabel },
   { label: 'Bands', get: (a) => a.bands },
@@ -12,16 +15,17 @@ const rows: { label: string; get: (ap: (typeof accessPoints)[number]) => string 
   { label: 'Wired uplink', get: (a) => a.uplink },
   { label: 'PoE', get: (a) => a.poe },
 ];
+const rows = perFamily ? allRows.filter((r) => r.label !== 'Placement') : allRows;
 ---
 
 <div class="overflow-x-auto rounded-2xl border border-line">
-  <table class="w-full min-w-[720px] border-collapse text-left text-sm">
+  <table class="w-full min-w-[560px] border-collapse text-left text-sm">
     <thead>
       <tr class="bg-panel">
         <th class="sticky left-0 z-10 bg-panel px-4 py-4 font-semibold text-muted"></th>
-        {accessPoints.map((a) => (
+        {aps.map((a) => (
           <th class="border-l border-hair px-4 py-4 align-bottom">
-            <a href={`/newbridge/access-points/${a.slug}`} class="font-mono text-sm font-bold text-white hover:text-brand-300">{a.model}</a>
+            <a href={`/newbridge/access-points/${a.slug}`} class="whitespace-nowrap font-mono text-sm font-bold text-white hover:text-brand-300">{a.model}</a>
           </th>
         ))}
       </tr>
@@ -30,7 +34,7 @@ const rows: { label: string; get: (ap: (typeof accessPoints)[number]) => string 
       {rows.map((r, ri) => (
         <tr class={ri % 2 ? 'bg-panel/40' : 'bg-void'}>
           <th class="sticky left-0 z-10 whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-faint" class:list={[ri % 2 ? 'bg-panel/40' : 'bg-void']}>{r.label}</th>
-          {accessPoints.map((a) => (
+          {aps.map((a) => (
             <td class="border-l border-hair px-4 py-3 font-mono text-body">{r.get(a)}</td>
           ))}
         </tr>
