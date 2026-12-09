@@ -14,7 +14,7 @@ import ComplianceNote from '../components/ui/ComplianceNote.astro';
 import { accessPoints, solutions, industries } from '../data/site';
 
 const newbridgeCards = [
-  { title: 'Access Points', href: '/newbridge/access-points', icon: 'wifi', text: 'Six Wi-Fi 7 and Wi-Fi 6 models — ceiling, wall-plate and outdoor, up to 18.7 Gbps.' },
+  { title: 'Access Points', href: '/newbridge/access-points', icon: 'wifi', text: 'Eight Wi-Fi 7 and Wi-Fi 6 models — ceiling, wall-plate and outdoor, up to 18.7 Gbps.' },
   { title: 'Management Platform', href: '/newbridge/platform', icon: 'layers', text: 'Controller, IAM and CMC — one console, cloud or on-premise.' },
   { title: 'Wi-Fi as a Service', href: '/newbridge/waas', icon: 'refresh', text: 'Enterprise Wi-Fi 7 on a zero-CAPEX subscription — hardware, cloud and support in one.' },
 ];
@@ -134,7 +134,7 @@ const featuredAps = accessPoints.filter((a) => ['nb-ap744-c', 'nb-ap722-c', 'nb-
       <SectionHeading eyebrow="Access points" title="Wi-Fi 7 for every space." align="left">
         Ceiling, wall-plate and outdoor — indoor tri-band flagships to hardened IP67 units.
       </SectionHeading>
-      <Button href="/newbridge/access-points" variant="secondary">View all six <Icon name="arrow-right" class="size-4" /></Button>
+      <Button href="/newbridge/access-points" variant="secondary">View all eight <Icon name="arrow-right" class="size-4" /></Button>
     </div>
     <div class="mt-10 grid gap-6 md:grid-cols-3">
       {featuredAps.map((ap) => <ProductCard ap={ap} />)}
