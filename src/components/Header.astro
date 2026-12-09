@@ -39,12 +39,19 @@ const linkOn = 'text-brand-300';
               {nav.newbridge.groups.map((g) => (
                 <div>
                   <p class="px-3 pb-1.5 pt-2 text-[11px] font-bold uppercase tracking-wider text-faint">{g.title}</p>
-                  {g.items.map((it) => (
+                  {g.items.map((it) => ('models' in it ? (
+                    <div class="px-3 py-2">
+                      <a href={it.href} class="block text-sm font-semibold text-white transition hover:text-brand-300">{it.label}</a>
+                      <span class="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5">
+                        {it.models.map((m) => <a href={m.href} class="text-xs text-muted transition hover:text-brand-300">{m.label}</a>)}
+                      </span>
+                    </div>
+                  ) : (
                     <a href={it.href} class="block rounded-xl px-3 py-2 transition hover:bg-white/5">
                       <span class="block text-sm font-semibold text-white">{it.label}</span>
                       {'note' in it && it.note && <span class="mt-0.5 block text-xs text-muted">{it.note}</span>}
                     </a>
-                  ))}
+                  )))}
                 </div>
               ))}
             </div>

@@ -800,6 +800,8 @@ export const industries: Industry[] = [
 
 /* ------------------------------------------------------------------ Navigation */
 
+const apFamilies = [['ceiling', 'Indoor ceiling'], ['wall-plate', 'Wall-plate'], ['outdoor', 'Outdoor']] as const;
+
 export const nav = {
   newbridge: {
     label: 'Newbridge',
@@ -809,7 +811,11 @@ export const nav = {
         title: 'Access Points',
         items: [
           { label: 'Wi-Fi Access Points', href: '/newbridge/access-points', note: 'Family & comparison' },
-          ...accessPoints.map((ap) => ({ label: ap.model, href: `/newbridge/access-points/${ap.slug}`, note: ap.familyLabel })),
+          ...apFamilies.map(([key, label]) => ({
+            label,
+            href: `/newbridge/access-points#${key}`,
+            models: accessPoints.filter((ap) => ap.family === key).map((ap) => ({ label: ap.model.replace('NB-', ''), href: `/newbridge/access-points/${ap.slug}` })),
+          })),
         ],
       },
       {
